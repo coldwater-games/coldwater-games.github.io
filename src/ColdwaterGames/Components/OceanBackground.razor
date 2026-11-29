@@ -1,0 +1,34 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="ocean" aria-hidden="true">
+    <div class="ocean-rays"></div>
+    <canvas class="ocean-canvas" @ref="canvas"></canvas>
+</div>
+
+@code {
+    private ElementReference canvas;
+    private IJSObjectReference? module;
+    private IJSObjectReference? scene;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/ocean.js");
+        scene = await module.InvokeAsync<IJSObjectReference>("start", canvas);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (scene is not null)
+            {
+                await scene.InvokeVoidAsync("stop");
+                await scene.DisposeAsync();
+            }
+            if (module is not null) await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}
