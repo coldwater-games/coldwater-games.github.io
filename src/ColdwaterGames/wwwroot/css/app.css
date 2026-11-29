@@ -4,7 +4,6 @@
 
 html, body {
     margin: 0;
-    min-height: 100vh;
 }
 
 body {
@@ -59,13 +58,14 @@ body {
     align-items: center;
     justify-content: center;
     min-height: 100vh;
+    min-height: 100dvh; /* visible height on mobile, so the page doesn't scroll */
     padding: 2rem;
     animation: fade-in 1s ease-in-out 0.5s both;
 }
 
 .logo {
     display: block;
-    width: min(16.875rem, 70vw);
+    width: min(16.875rem, 70vw, 55vh); /* also fits short landscape phones */
     height: auto;
 }
 
